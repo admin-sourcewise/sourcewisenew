@@ -37,8 +37,9 @@
     .spot-img{min-height:360px}
 
     @media (max-width:900px){
-        /* sections with .pad-m already get side padding on mobile; stop inner wrappers doubling it */
-        .pad-m .in{padding-left:0 !important;padding-right:0 !important}
+        /* sections with .pad-m already get side padding on mobile; stop their inner wrappers doubling it,
+           so every section lines up at the same 22px edge */
+        .pad-m .in,.pad-m > div{padding-left:0 !important;padding-right:0 !important}
 
         /* tab rows: one horizontally scrollable line instead of a tall stacked column */
         .tab-row{flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-22px !important;margin-right:-22px !important;padding:2px 22px 6px}
@@ -80,6 +81,16 @@
         #calc{padding:26px 20px !important}
         #calc #c-salary-big{font-size:28px !important}
         .calc-cta{width:100%}
+
+        /* success story cards: smaller photo so the name has room, tighter padding */
+        .story{padding:24px 20px !important;gap:20px !important}
+        .story figcaption{gap:16px !important;align-items:center !important}
+        .story .story-photo{width:84px !important;height:100px !important;font-size:30px !important}
+        .story .story-quote{padding-left:26px !important}
+        .story strong.font-display{font-size:20px !important}
+
+        /* client testimonial cards */
+        .quote-card{padding:28px 22px !important}
     }
 </style>
 @endpush
@@ -294,9 +305,9 @@
                     <figcaption style="display:flex; gap:22px; align-items:flex-start">
                         <span style="position:relative; flex:0 0 auto">
                             @if ($st['img'])
-                                <img src="{{ asset('images/'.$st['img']) }}" alt="Photo of {{ $st['name'] }}" loading="lazy" style="width:124px; height:150px; object-fit:cover; border-radius:16px; display:block; border:3px solid #FFE3CC">
+                                <img class="story-photo" src="{{ asset('images/'.$st['img']) }}" alt="Photo of {{ $st['name'] }}" loading="lazy" style="width:124px; height:150px; object-fit:cover; border-radius:16px; display:block; border:3px solid #FFE3CC">
                             @else
-                                <span aria-hidden="true" class="font-display" style="width:124px; height:150px; border-radius:16px; background:#FFE3CC; color:#C4520A; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:700">{{ mb_substr($st['name'], 0, 1) }}</span>
+                                <span aria-hidden="true" class="font-display story-photo" style="width:124px; height:150px; border-radius:16px; background:#FFE3CC; color:#C4520A; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:700">{{ mb_substr($st['name'], 0, 1) }}</span>
                             @endif
                             <span aria-hidden="true" style="position:absolute; right:-10px; bottom:-10px; width:36px; height:36px; border-radius:50%; background:#F2711C; border:3px solid #FFFFFF; display:flex; align-items:center; justify-content:center">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -308,7 +319,7 @@
                             @if ($st['company'])<span style="display:block; margin-top:4px; font-size:14px; color:#4A5466">{{ $st['company'] }}</span>@endif
                         </span>
                     </figcaption>
-                    <blockquote style="margin:0; position:relative; padding-left:34px">
+                    <blockquote class="story-quote" style="margin:0; position:relative; padding-left:34px">
                         <span aria-hidden="true" class="font-display" style="position:absolute; left:0; top:-8px; font-size:52px; line-height:1; color:#F2711C; font-weight:800">&ldquo;</span>
                         <p class="story-text" style="margin:0; font-size:15.5px; line-height:1.7; color:#2B3444; font-style:italic; white-space:pre-line">{{ $st['story'] }}</p>
                         <button type="button" class="story-more" hidden style="margin-top:12px; padding:0; background:none; border:0; font:inherit; font-size:14.5px; font-weight:600; color:#C4520A; cursor:pointer; text-decoration:underline; text-underline-offset:4px">Read more</button>
@@ -329,9 +340,9 @@
     </div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:24px">
         @foreach ($quotes as [$q, $name, $title])
-            <figure class="rv lift" style="margin:0; background:#FFFFFF; border:1px solid #E7E3DA; border-radius:24px; padding:40px; display:flex; flex-direction:column; gap:22px">
+            <figure class="rv lift quote-card" style="margin:0; background:#FFFFFF; border:1px solid #E7E3DA; border-radius:24px; padding:40px; display:flex; flex-direction:column; gap:22px">
                 <div class="font-display" style="font-size:72px; line-height:0.6; color:#F2711C; height:30px; font-weight:800" aria-hidden="true">“</div>
-                <blockquote style="margin:0; font-size:17px; line-height:1.75; color:#2B3444; white-space:pre-line">{{ $q }}</blockquote>
+                <div><blockquote class="story-text" style="margin:0; font-size:17px; line-height:1.75; color:#2B3444; white-space:pre-line">{{ $q }}</blockquote><button type="button" class="story-more" hidden style="margin-top:12px; padding:0; background:none; border:0; font:inherit; font-size:14.5px; font-weight:600; color:#C4520A; cursor:pointer; text-decoration:underline; text-underline-offset:4px">Read more</button></div>
                 <figcaption style="margin-top:auto; display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #E7E3DA">
                     <span aria-hidden="true" class="font-display" style="width:46px; height:46px; border-radius:50%; background:#FFE3CC; color:#C4520A; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700">{{ mb_substr($name, 0, 1) }}</span>
                     <span><strong style="display:block; font-size:15px">{{ $name }}</strong>@if ($title)<span style="font-size:14px; color:#4A5466">{{ $title }}</span>@endif</span>
@@ -635,7 +646,7 @@
 <script>
 (function () {
     // ---- success stories: clamp long stories, add "Read more" ----
-    document.querySelectorAll('.story').forEach(function (card) {
+    document.querySelectorAll('.story, .quote-card').forEach(function (card) {
         var text = card.querySelector('.story-text'), btn = card.querySelector('.story-more');
         text.style.display = '-webkit-box';
         text.style.webkitBoxOrient = 'vertical';
