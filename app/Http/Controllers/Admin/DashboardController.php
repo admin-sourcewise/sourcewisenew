@@ -9,6 +9,10 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        if (! auth()->check()) {
+            return view('admin.auth.login');
+        }
+
         // [label, count, route, icon]
         $sections = [
             ['New enquiries',    Lead::where('status', 'new')->count(), 'leads.index', 'inbox'],

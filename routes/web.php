@@ -44,15 +44,17 @@ Route::get('/blog/{blog:slug}', [BlogController::class, 'show'])->name('blog.sho
 Route::prefix('admin')->name('admin.')->group(function () {
 
     // ---------- Auth ----------
+    // /admin itself shows the login form to guests and the dashboard to signed-in users.
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
     Route::middleware('guest')->group(function () {
-        Route::get('login', [AuthController::class, 'showLogin'])->name('login');
+        Route::redirect('login', '/admin')->name('login');
         Route::post('login', [AuthController::class, 'login'])->name('login.attempt');
     });
 
     Route::middleware('auth')->group(function () {
 
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
-        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
         // ---------- settings (key/value, edited as one form) ----------
         Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
