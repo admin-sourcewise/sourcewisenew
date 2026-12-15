@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Blog;
 use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
@@ -68,6 +69,9 @@ class HomeController extends Controller
 
             'quotes' => $q('testimonials')->where('is_active', 1)->get()
                 ->map(fn ($r) => [$r->quote, $r->name, $r->title])->all(),
+
+            // latest 3 articles for the "From the blog" section
+            'posts' => Blog::published()->latest('published_at')->latest('id')->take(3)->get(),
         ];
 
         return view('home', $data);

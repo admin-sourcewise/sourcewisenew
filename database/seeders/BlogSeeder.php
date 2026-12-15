@@ -345,6 +345,149 @@ HTML,
 <p>We place backend, frontend, full-stack, QA and DevOps engineers who join your sprints, your Slack and your code reviews, on UK hours. <a href="/#get-started">Tell us about your stack</a> and see a shortlist within five working days.</p>
 HTML,
             ],
+            [
+                'slug'             => 'hiring-offshore-customer-support-uk',
+                'title'            => 'Offshore customer support for UK businesses: how to get it right',
+                'category'         => 'Customer Support',
+                'image'            => '10.jfif',
+                'alt'              => 'Two colleagues talking at a table in a bright office',
+                'published_at'     => '2026-12-08 09:00:00',
+                'meta_title'       => 'Offshore Customer Support for UK Businesses: A Practical Guide',
+                'meta_description' => 'How to hire a dedicated offshore customer support agent who answers in your brand’s voice, inside your helpdesk, on UK hours.',
+                'excerpt'          => 'Customers don’t care where your support team sits. They care that replies are quick, accurate and sound like you. Here’s how to set up offshore support that does exactly that.',
+                'body'             => <<<'HTML'
+<p>For many growing UK businesses, customer support is the first job that outgrows the founding team. Emails pile up, live chat goes unanswered at lunchtime and the people who should be selling or building end up clearing tickets. A dedicated offshore support agent can take that load off, as long as you set things up properly.</p>
+
+<h2>Shared call centre or dedicated agent?</h2>
+<p>A traditional outsourced call centre shares agents across many clients, follows its own scripts and works in its own systems. That suits very high-volume, simple enquiries.</p>
+<p>A dedicated agent works only for you. They log into <strong>your</strong> helpdesk, whether that’s Zendesk, Freshdesk, Gorgias or Intercom, learn your products and policies, and reply in your tone of voice. Over time they get to know your regular customers, which a rotating call-centre team rarely does.</p>
+
+<h2>What a dedicated support agent can handle</h2>
+<ul>
+    <li>Email and ticket queues, including first response and follow-ups</li>
+    <li>Live chat during UK business hours</li>
+    <li>Order queries, returns, refunds and delivery chasing</li>
+    <li>Updating customer records and tagging tickets so you can see trends</li>
+    <li>Escalating complex or sensitive cases to the right person on your team</li>
+</ul>
+
+<h2>Five things to prepare before they start</h2>
+<h3>1. A tone-of-voice guide</h3>
+<p>One page is enough: how formal you are, words you use and avoid, and how you sign off. Include three or four real replies you’re proud of.</p>
+<h3>2. Saved replies for common questions</h3>
+<p>Most support queues are dominated by a handful of questions. Write good answers once and your agent can personalise them in seconds.</p>
+<h3>3. Clear escalation rules</h3>
+<p>Decide what they can resolve alone (for example refunds up to a set amount) and what must come to you. Clear limits let them act confidently.</p>
+<h3>4. Access to the right tools</h3>
+<p>Helpdesk, order system, shipping portal and a shared channel for questions. Give access to what the role needs and nothing more.</p>
+<h3>5. A simple way to measure quality</h3>
+<p>Track first response time, resolution time and customer satisfaction from the start, so you can see the improvement and spot problems early.</p>
+
+<h2>Covering UK hours</h2>
+<p>Our professionals work on UK hours, so your customers get replies while they’re awake and your team can talk to your agent in real time. If you need early mornings, evenings or weekend cover, tell us at the start and we’ll build it into the role.</p>
+
+<h2>Protecting customer data</h2>
+<p>Support agents see personal data every day, so UK GDPR matters. Every Sourcewise professional signs an NDA, works on a managed company device with MFA and VPN access, and is covered by a data processing agreement with your business as standard.</p>
+
+<h2>Ready to free up your inbox?</h2>
+<p>Tell us your helpdesk, your typical volume and the hours you need covered. <a href="/#get-started">Share your requirements</a> and we’ll send you matching profiles to interview.</p>
+HTML,
+            ],
+            [
+                'slug'             => 'what-an-offshore-virtual-assistant-can-do',
+                'title'            => '10 tasks an offshore virtual assistant can take off your plate',
+                'category'         => 'Operations & Admin',
+                'image'            => '8.jfif',
+                'alt'              => 'An empty modern office meeting room with large windows',
+                'published_at'     => '2026-12-10 09:00:00',
+                'meta_title'       => '10 Tasks an Offshore Virtual Assistant Can Take Off Your Plate',
+                'meta_description' => 'Inbox, diary, data entry, invoicing, HR admin and more: the everyday tasks UK business owners hand to a dedicated offshore virtual assistant.',
+                'excerpt'          => 'If you’re spending your evenings on admin, you’re doing a job you could hand over. Here are ten tasks UK business owners most often give to a dedicated virtual assistant, and how to start.',
+                'body'             => <<<'HTML'
+<p>Most business owners don’t need another senior hire. They need someone to take the small, repetitive jobs that eat into every day. A dedicated offshore virtual assistant works only for you, on UK hours, inside your own tools. Here are ten tasks they commonly take on.</p>
+
+<h2>1. Inbox management</h2>
+<p>Sorting, filing and flagging email, replying to routine messages and drafting responses for you to approve, so you only see what actually needs you.</p>
+
+<h2>2. Diary and meeting scheduling</h2>
+<p>Booking meetings, handling reschedules, sending reminders and making sure you have the right documents before each call.</p>
+
+<h2>3. Data entry and CRM updates</h2>
+<p>Keeping HubSpot, Pipedrive, Salesforce or your spreadsheets up to date after calls and meetings, so your pipeline data is accurate.</p>
+
+<h2>4. Invoicing and payment chasing</h2>
+<p>Raising invoices from your accounting software, sending polite reminders and keeping a list of what’s overdue. Approval of payments stays with you.</p>
+
+<h2>5. Supplier and procurement admin</h2>
+<p>Requesting quotes, placing routine orders, tracking deliveries and keeping supplier details organised.</p>
+
+<h2>6. HR administration</h2>
+<p>Preparing offer letters from your templates, organising onboarding paperwork, tracking holidays and keeping staff records tidy.</p>
+
+<h2>7. Research</h2>
+<p>Finding suppliers, comparing software, building prospect lists or summarising information before a decision.</p>
+
+<h2>8. Document preparation</h2>
+<p>Formatting proposals, reports and presentations to your brand, and keeping templates up to date.</p>
+
+<h2>9. Travel and event logistics</h2>
+<p>Booking travel, comparing options, arranging venues and keeping everyone informed of the plan.</p>
+
+<h2>10. Process documentation</h2>
+<p>As they learn your business, a good assistant writes down how things are done. That makes your operations easier to hand over and easier to grow.</p>
+
+<h2>How to get started</h2>
+<p>For one week, jot down every task you do that someone else could do with clear instructions. Group them, choose the three that take the most time, and hand those over first. Record short screen-share videos as you do each task once; they make the best training material.</p>
+<p>Give your assistant access only to the systems they need, agree a daily check-in time, and add more responsibility as trust builds. Most owners are surprised how quickly the list grows.</p>
+
+<h2>Find your assistant</h2>
+<p>Sourcewise places dedicated virtual assistants and operations professionals who work exclusively for your business, on UK hours. You interview and choose; we employ, equip and manage them. <a href="/#get-started">Tell us what you need help with</a>.</p>
+HTML,
+            ],
+            [
+                'slug'             => 'offshore-digital-marketing-what-to-hand-over-first',
+                'title'            => 'Building an offshore marketing team: what to hand over first',
+                'category'         => 'Digital Marketing',
+                'image'            => '14.jfif',
+                'alt'              => 'A laptop with a calendar on a wooden desk next to a cup of tea',
+                'published_at'     => '2026-12-14 09:00:00',
+                'meta_title'       => 'Building an Offshore Marketing Team: What to Hand Over First',
+                'meta_description' => 'Which marketing work to give a dedicated offshore marketer first, how to set clear goals, and how to keep reporting focused on leads.',
+                'excerpt'          => 'A dedicated offshore marketer can run your ads, SEO, content and social every day. The trick is choosing the right work to hand over first and measuring what actually brings in leads.',
+                'body'             => <<<'HTML'
+<p>Many small UK businesses know their marketing could do more but don’t have the time to do it consistently. Agencies can be expensive for day-to-day execution, and freelancers come and go. A dedicated offshore marketer sits in the middle: one person who works only on your brand, every day, under your direction.</p>
+
+<h2>Start with what’s repeatable</h2>
+<p>The best first tasks are regular, measurable and easy to review. Good candidates include:</p>
+<ul>
+    <li><strong>Social media scheduling:</strong> planning and posting from an agreed content calendar</li>
+    <li><strong>SEO basics:</strong> keyword research, on-page fixes, internal links and updating older pages</li>
+    <li><strong>Blog and email production:</strong> drafting articles and newsletters from your briefs for you to approve</li>
+    <li><strong>Paid ads management:</strong> day-to-day monitoring of Google and Meta campaigns within a budget you set</li>
+    <li><strong>Reporting:</strong> a weekly summary of what ran, what it cost and what it produced</li>
+</ul>
+
+<h2>Keep strategy and approvals in-house</h2>
+<p>Your positioning, offers and budget decisions should stay with you or your marketing lead. Your offshore marketer turns that direction into consistent output and tells you what the numbers are saying. This split keeps your brand in your hands while the volume of work leaves your desk.</p>
+
+<h2>Set goals that point at leads</h2>
+<p>Likes and impressions are easy to grow and easy to misread. Agree from the start which numbers matter, for example enquiries from the website, cost per lead from paid ads or organic traffic to key service pages, and build the weekly report around them.</p>
+
+<h2>Give them the right access</h2>
+<p>Your marketer will typically need your website CMS, Google Analytics and Search Console, ad accounts, your email platform and a shared drive of brand assets. Grant access through user accounts rather than shared passwords, so you can see who changed what and remove access cleanly if needed.</p>
+
+<h2>A sensible first month</h2>
+<h3>Week 1</h3>
+<p>Audit what exists: website, analytics, ad accounts, social channels and past content. Agree the goals and the reporting format.</p>
+<h3>Week 2</h3>
+<p>Fix the quick wins from the audit and draft a content calendar for the next month.</p>
+<h3>Weeks 3–4</h3>
+<p>Run the calendar, manage campaigns and deliver the first full weekly reports. Review together and adjust.</p>
+
+<h2>Build your marketing team</h2>
+<p>We place performance marketers, SEO specialists, content writers and social media managers who work in your tools on UK hours. <a href="/#get-started">Tell us about your goals</a> and interview matching profiles.</p>
+HTML,
+            ],
         ];
     }
 }

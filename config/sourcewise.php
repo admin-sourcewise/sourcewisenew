@@ -14,5 +14,5 @@ return [
     'phone_href'  => '+442089528810',
     'email'       => 'info@sourcewisesolutions.com',
     'company_no'  => '15942746',
-    'clients'     => ['Scene Matrix Media', 'Vyom Vista', 'NC Simple Books', '[Client]'],
+    'clients'     => ['Scene Matrix Media', 'Vyom Vista', 'NC Simple Books'],
 ];
