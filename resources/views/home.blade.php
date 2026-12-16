@@ -534,7 +534,7 @@
 <section class="pad-m" style="background:#FFFFFF; border-top:1px solid #E7E3DA; padding:120px 0">
     <div style="max-width:1240px; margin:0 auto; padding:0 28px; display:flex; flex-wrap:wrap; gap:72px; align-items:center">
         <div class="rv" style="flex:0 1 400px; min-width:0; position:relative">
-            <div style="aspect-ratio:4 / 5; border-radius:26px; background:#E7E3DA; display:flex; align-items:center; justify-content:center; color:#4A5466; font-size:14px; text-align:center; padding:24px; box-sizing:border-box">[Manish Gupta — portrait]</div>
+            <div style="aspect-ratio:4 / 5; border-radius:26px; background:url(<?= asset('images/manish.png') ?>); display:flex; align-items:center; justify-content:center; color:#4A5466; font-size:14px; text-align:center; padding:24px; box-sizing:border-box;background-size:100% 100%;box-shadow:0px 0px 3px grey;"></div>
         </div>
         <div class="rv" style="flex:1 1 480px; min-width:0">
             <div style="{{ $eyebrow }}"><span style="width:36px; height:1px; background:#C4520A"></span>Who's behind Sourcewise</div>
