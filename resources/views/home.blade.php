@@ -33,6 +33,31 @@
     .cmp tbody tr:last-child .us{border-radius:0 0 18px 18px;border-bottom:0}
     .cmp tbody tr:last-child th,.cmp tbody tr:last-child td:not(.us){border-bottom:0}
 
+    /* client stories: heading + quote cards side by side in one row on desktop */
+    .quotes-row{display:grid;grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+    .quotes-head{padding-top:12px}
+    @media (max-width:1100px){
+        .quotes-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .quotes-head{grid-column:1 / -1;max-width:720px;margin-bottom:24px}
+    }
+    @media (max-width:760px){
+        .quotes-row{grid-template-columns:1fr}
+        .quotes-head h2{font-size:36px !important}
+    }
+
+    /* success stories slider */
+    .story-slider{position:relative}
+    .story-track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 30px}
+    .story-track::-webkit-scrollbar{display:none}
+    .story-track > .story{flex:0 0 calc((100% - 28px) / 2);scroll-snap-align:start;min-width:0}
+    @media (max-width:900px){.story-track > .story{flex-basis:100%}}
+    .story-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:8px}
+    .story-arrow{width:46px;height:46px;border-radius:50%;border:1px solid #F3D9C4;background:#FFFFFF;color:#C4520A;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s}
+    .story-arrow:hover{background:#F2711C;border-color:#F2711C;color:#FFFFFF}
+    .story-dots{display:flex;gap:8px}
+    .story-dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:#F3D9C4;cursor:pointer;transition:all .3s}
+    .story-dots button.on{width:28px;background:#F2711C}
+
     /* spotlight image fills the panel height on desktop */
     .spot-img{min-height:360px}
 
@@ -299,7 +324,8 @@
             <p style="margin:18px auto 0; font-size:17px; line-height:1.65; color:#4A5466; max-width:620px">Real people, real careers, real transformations. See how our placements have changed lives and businesses.</p>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:28px">
+        <div class="story-slider" id="story-slider" aria-roledescription="carousel" aria-label="Success stories">
+        <div class="story-track" id="story-track">
             @foreach ($stories as $st)
                 <figure class="rv lift story" style="margin:0; background:#FFFFFF; border:1px solid #F3D9C4; border-top:5px solid #F2711C; border-radius:24px; padding:32px; display:flex; flex-direction:column; gap:26px; box-shadow:0 30px 70px -50px rgba(196,82,10,0.45)">
                     <figcaption style="display:flex; gap:22px; align-items:flex-start">
@@ -327,6 +353,12 @@
                 </figure>
             @endforeach
         </div>
+        <div class="story-nav" id="story-nav">
+            <button type="button" class="story-arrow" data-dir="-1" aria-label="Previous story">←</button>
+            <div class="story-dots" id="story-dots"></div>
+            <button type="button" class="story-arrow" data-dir="1" aria-label="Next story">→</button>
+        </div>
+        </div>
     </div>
 </section>
 @endif
@@ -334,15 +366,15 @@
 {{-- ============ TESTIMONIALS (managed in Admin → Testimonials) ============ --}}
 @if (!empty($quotes))
 <section id="testimonials" class="pad-m" style="max-width:1240px; margin:0 auto; padding:120px 28px; scroll-margin-top:20px">
-    <div class="rv" style="max-width:720px; margin-bottom:56px">
-        <div style="{{ $eyebrow }}"><span style="width:36px; height:1px; background:#C4520A"></span>Client stories</div>
-        <h2 class="h2 font-display" style="font-weight:800; font-size:52px; line-height:1.06; letter-spacing:-0.035em; margin:0">What UK businesses say about <em style="color:#F2711C">working with us.</em></h2>
-    </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:24px">
+    <div class="quotes-row">
+        <div class="rv quotes-head">
+            <div style="{{ $eyebrow }}"><span style="width:36px; height:1px; background:#C4520A"></span>Client stories</div>
+            <h2 class="h2 font-display" style="font-weight:800; font-size:44px; line-height:1.08; letter-spacing:-0.035em; margin:0">What UK businesses say about <em style="color:#F2711C">working with us.</em></h2>
+        </div>
         @foreach ($quotes as [$q, $name, $title])
-            <figure class="rv lift quote-card" style="margin:0; background:#FFFFFF; border:1px solid #E7E3DA; border-radius:24px; padding:40px; display:flex; flex-direction:column; gap:22px">
+            <figure class="rv lift quote-card" style="margin:0; background:#FFFFFF; border:1px solid #E7E3DA; border-radius:24px; padding:34px; display:flex; flex-direction:column; gap:22px">
                 <div class="font-display" style="font-size:72px; line-height:0.6; color:#F2711C; height:30px; font-weight:800" aria-hidden="true">“</div>
-                <div><blockquote class="story-text" style="margin:0; font-size:17px; line-height:1.75; color:#2B3444; white-space:pre-line">{{ $q }}</blockquote><button type="button" class="story-more" hidden style="margin-top:12px; padding:0; background:none; border:0; font:inherit; font-size:14.5px; font-weight:600; color:#C4520A; cursor:pointer; text-decoration:underline; text-underline-offset:4px">Read more</button></div>
+                <div><blockquote class="story-text" style="margin:0; font-size:16px; line-height:1.7; color:#2B3444; white-space:pre-line">{{ $q }}</blockquote><button type="button" class="story-more" hidden style="margin-top:12px; padding:0; background:none; border:0; font:inherit; font-size:14.5px; font-weight:600; color:#C4520A; cursor:pointer; text-decoration:underline; text-underline-offset:4px">Read more</button></div>
                 <figcaption style="margin-top:auto; display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #E7E3DA">
                     <span aria-hidden="true" class="font-display" style="width:46px; height:46px; border-radius:50%; background:#FFE3CC; color:#C4520A; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700">{{ mb_substr($name, 0, 1) }}</span>
                     <span><strong style="display:block; font-size:15px">{{ $name }}</strong>@if ($title)<span style="font-size:14px; color:#4A5466">{{ $title }}</span>@endif</span>
@@ -660,6 +692,71 @@
             btn.textContent = open ? 'Read more' : 'Show less';
         });
     });
+
+    // ---- success stories slider: auto-advances, pauses on hover/focus/touch ----
+    var track = document.getElementById('story-track');
+    if (track) {
+        var slider = document.getElementById('story-slider');
+        var nav = document.getElementById('story-nav');
+        var dotBox = document.getElementById('story-dots');
+        var cards = track.children;
+        var DELAY = 5000, timer = null, paused = false, stopped = false;
+
+        var step = function () {
+            return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+        };
+        var pages = function () {
+            var perView = Math.max(1, Math.round(track.clientWidth / step()));
+            return Math.max(1, cards.length - perView + 1);
+        };
+        var current = function () { return Math.round(track.scrollLeft / step()); };
+        var go = function (i) {
+            var n = pages();
+            track.scrollTo({ left: ((i % n) + n) % n * step(), behavior: 'smooth' });
+        };
+        var buildDots = function () {
+            var n = pages();
+            nav.hidden = n <= 1;
+            dotBox.innerHTML = '';
+            for (var i = 0; i < n; i++) {
+                var d = document.createElement('button');
+                d.type = 'button';
+                d.setAttribute('aria-label', 'Go to story ' + (i + 1));
+                d.addEventListener('click', (function (k) { return function () { go(k); restart(); }; })(i));
+                dotBox.appendChild(d);
+            }
+            paintDots();
+        };
+        var paintDots = function () {
+            var c = current();
+            Array.prototype.forEach.call(dotBox.children, function (d, i) { d.classList.toggle('on', i === c); });
+        };
+        var tick = function () { if (!paused && !stopped) go(current() + 1); };
+        var restart = function () {
+            clearInterval(timer);
+            if (!stopped && pages() > 1) timer = setInterval(tick, DELAY);
+        };
+
+        nav.querySelectorAll('.story-arrow').forEach(function (b) {
+            b.addEventListener('click', function () { go(current() + Number(b.dataset.dir)); restart(); });
+        });
+        track.addEventListener('scroll', function () { window.requestAnimationFrame(paintDots); }, { passive: true });
+        slider.addEventListener('mouseenter', function () { paused = true; });
+        slider.addEventListener('mouseleave', function () { paused = false; });
+        slider.addEventListener('focusin', function () { paused = true; });
+        slider.addEventListener('focusout', function () { paused = false; });
+        track.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+        track.addEventListener('touchend', function () { paused = false; restart(); }, { passive: true });
+        // once someone opens a long story, stop moving it away from them
+        track.querySelectorAll('.story-more').forEach(function (b) {
+            b.addEventListener('click', function () { stopped = true; clearInterval(timer); });
+        });
+        window.addEventListener('resize', function () { buildDots(); restart(); });
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) stopped = true;
+        buildDots();
+        restart();
+    }
 
     // ---- generic tab groups (spotlight) ----
     document.querySelectorAll('[data-group]').forEach(function (btn) {
