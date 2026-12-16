@@ -32,7 +32,7 @@
 
         <div style="display:flex; align-items:center; gap:18px">
             <a class="hide-m" href="{{ site_tel() }}" style="color:#F6F3EC; text-decoration:none; font-weight:500; font-size:15px">{{ setting('phone') }}</a>
-            <a class="btn hide-s" href="{{ route('home') }}#get-started" style="background:#F2711C; color:#0B1320; text-decoration:none; padding:13px 22px; border-radius:999px; font-weight:600; font-size:15px; min-height:46px; display:inline-flex; align-items:center">Book a free consultation</a>
+            <a class="btn hide-s" href="{{ route('home') }}#get-started" style="background:#F2711C; color:#0B1320; text-decoration:none; padding:13px 22px; border-radius:999px; font-weight:600; font-size:15px; min-height:46px; display:inline-flex; align-items:center">Talk to an Advisor</a>
             <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
                 <span></span><span></span><span></span>
             </button>
@@ -46,7 +46,7 @@
             @endforeach
         </nav>
         <div class="mobile-menu__foot">
-            <a class="btn" href="{{ route('home') }}#get-started" style="background:#F2711C; color:#0B1320">Book a free consultation</a>
+            <a class="btn" href="{{ route('home') }}#get-started" style="background:#F2711C; color:#0B1320">Talk to an Advisor</a>
             <a class="ghost" href="{{ site_tel() }}">Call {{ setting('phone') }}</a>
             @if (setting('whatsapp'))<a class="ghost" href="{{ site_whatsapp() }}" target="_blank" rel="noopener">WhatsApp us</a>@endif
         </div>

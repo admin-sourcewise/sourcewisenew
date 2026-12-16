@@ -213,7 +213,7 @@
                             <p role="alert" class="field-error">{{ $errors->first('team_size') }}</p>
                         @endif
 
-                        <button class="btn" type="submit" style="font:inherit; font-weight:600; font-size:16px; background:#0B1320; color:#F6F3EC; border:0; border-radius:999px; min-height:56px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px">Discuss your requirement <span aria-hidden="true" style="color:#F2711C">→</span></button>
+                        <button class="btn" type="submit" style="font:inherit; font-weight:600; font-size:16px; background:#0B1320; color:#F6F3EC; border:0; border-radius:999px; min-height:56px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px">Talk to an Advisor <span aria-hidden="true" style="color:#F2711C">→</span></button>
                         <p style="margin:0; font-size:13px; color:#4A5466; text-align:center; line-height:1.5">Your details are never shared.</p>
                     </form>
                 @endif
@@ -630,7 +630,7 @@
         <h2 class="h2 font-display" style="font-weight:800; font-size:64px; line-height:1.02; letter-spacing:-0.035em; margin:0 0 22px">Ready to build your <em style="color:#F2711C">offshore team?</em></h2>
         <p style="margin:0 auto 40px; font-size:18px; color:#C9CFD9; line-height:1.65; max-width:600px">Tell us the role. We'll send 3 matching profiles and your monthly price, free and with no commitment.</p>
         <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap">
-            <a class="btn" href="#get-started" style="background:#F2711C; color:#0B1320; text-decoration:none; font-weight:600; font-size:16px; padding:18px 32px; border-radius:999px; min-height:56px; display:inline-flex; align-items:center; gap:10px">Get matching profiles <span aria-hidden="true">→</span></a>
+            <a class="btn" href="#get-started" style="background:#F2711C; color:#0B1320; text-decoration:none; font-weight:600; font-size:16px; padding:18px 32px; border-radius:999px; min-height:56px; display:inline-flex; align-items:center; gap:10px">Talk to an Advisor <span aria-hidden="true">→</span></a>
             <a class="ghost" href="{{ site_tel() }}" style="color:#F6F3EC; text-decoration:none; font-weight:600; font-size:16px; padding:18px 32px; border:1px solid rgba(246,243,236,0.35); border-radius:999px; min-height:56px; display:inline-flex; align-items:center">Call {{ setting('phone') }}</a>
         </div>
     </div>
