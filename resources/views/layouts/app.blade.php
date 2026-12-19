@@ -39,7 +39,7 @@
         <link rel="icon" href="{{ asset('favicon.ico') }}">
     @endif
     <meta name="theme-color" content="#0B1320">
-
+	<meta name="business-profile-verification" content="kJskKOp1F3X2SltwS0ajXfJEs-Wh-pMikXHYHpiDja0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?{{ $fontQuery }}&display=swap" rel="stylesheet">
