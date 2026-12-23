@@ -1,28 +1,27 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LeadController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\BlogController;
-use App\Http\Controllers\SeoController;
-
 use App\Http\Controllers\Admin\AuthController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\SettingController;
-use App\Http\Controllers\Admin\DepartmentController;
-use App\Http\Controllers\Admin\RoleController;
-use App\Http\Controllers\Admin\ServiceController;
-use App\Http\Controllers\Admin\SpotlightController;
-use App\Http\Controllers\Admin\CaseStudyController;
-use App\Http\Controllers\Admin\StepController;
-use App\Http\Controllers\Admin\GuaranteeController;
-use App\Http\Controllers\Admin\FaqController;
-use App\Http\Controllers\Admin\ComparisonRowController;
-use App\Http\Controllers\Admin\SecurityItemController;
-use App\Http\Controllers\Admin\TestimonialController;
-use App\Http\Controllers\Admin\SuccessStoryController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
+use App\Http\Controllers\Admin\CaseStudyController;
+use App\Http\Controllers\Admin\ComparisonRowController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DepartmentController;
+use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\GuaranteeController;
 use App\Http\Controllers\Admin\LeadController as AdminLeadController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\SecurityItemController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SpotlightController;
+use App\Http\Controllers\Admin\StepController;
+use App\Http\Controllers\Admin\SuccessStoryController;
+use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LeadController;
+use App\Http\Controllers\SeoController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +30,7 @@ use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/lead', [LeadController::class, 'store'])->middleware('throttle:8,1')->name('lead.store');
+Route::get('/thank-you', [LeadController::class, 'thanks'])->name('lead.thanks');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots']);
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');

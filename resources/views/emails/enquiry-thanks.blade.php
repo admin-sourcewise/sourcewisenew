@@ -3,7 +3,7 @@
 @section('body')
     <p style="margin:0 0 16px">Hi {{ $lead->first_name }},</p>
 
-    <p style="margin:0 0 16px">Thanks for getting in touch{{ str_starts_with($lead->role, 'Not sure') ? '' : ' about the ' . $lead->role . ' role' }}. Your request is with our team now, and someone will reply personally, usually within 15 minutes during UK office hours (9am–6pm).</p>
+    <p style="margin:0 0 16px">Thanks for getting in touch{{ $lead->role === 'Other' ? '' : ' about ' . $lead->role }}. Your request is with our team now, and someone will reply personally, usually within 15 minutes during UK office hours (9am–6pm).</p>
 
     <p style="margin:0 0 10px">So you know what to expect:</p>
     <ol style="margin:0 0 18px; padding-left:20px">

@@ -161,87 +161,65 @@
         {{-- LEAD FORM --}}
         <div id="get-started" class="up d2" style="flex:1 1 400px; min-width:0; max-width:470px; scroll-margin-top:40px">
             <div class="pad-card" style="background:rgba(246,243,236,0.97); color:#0B1320; border-radius:26px; padding:34px; box-shadow:0 50px 100px -40px rgba(0,0,0,0.7); border:1px solid rgba(242,113,28,0.45)">
-                @if (session('lead_email'))
-                    @php $r = session('lead_role'); @endphp
-                    <div class="up" data-lead-sent style="display:flex; flex-direction:column; gap:16px">
-                        <div style="width:54px; height:54px; border-radius:50%; border:1.5px solid #F2711C; display:flex; align-items:center; justify-content:center">
-                            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#C4520A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </div>
-                        <h2 class="font-display" style="font-weight:700; font-size:28px; margin:0; letter-spacing:-0.02em">Thanks, {{ session('lead_name', 'there') }}. We're on it.</h2>
-                        <p style="margin:0; font-size:15.5px; color:#4A5466; line-height:1.6">Someone from our team will be in touch shortly about your <strong style="color:#0B1320">{{ $r && !str_starts_with($r, 'Not sure') ? $r : 'role' }}</strong>. We've also sent a note to {{ session('lead_email') }}. Prefer to talk it through now?</p>
-                        @if (setting('calendly_url'))
-                            <a class="btn" href="{{ setting('calendly_url') }}" target="_blank" rel="noopener" style="text-align:center; background:#0B1320; color:#F6F3EC; text-decoration:none; font-weight:600; border-radius:999px; padding:17px; min-height:54px">Book a 20-minute consultation</a>
-                        @endif
-                        @if (setting('whatsapp'))
-                            <a href="{{ site_whatsapp() }}" target="_blank" rel="noopener" style="text-align:center; color:#0B1320; text-decoration:none; font-weight:600; border-radius:999px; padding:15px; border:1px solid #D9D4CA; min-height:50px">Message us on WhatsApp</a>
-                        @endif
+                <form method="POST" action="{{ route('lead.store') }}" novalidate data-lead-form style="display:flex; flex-direction:column; gap:16px">
+                    @csrf
+                    {{-- filled in by js/site.js --}}
+                    <input type="hidden" name="page_url"><input type="hidden" name="referrer">
+                    <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
+                    {{-- spam trap: hidden from people, bots fill it in --}}
+                    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+                    <div>
+                        <div style="font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#C4520A; margin-bottom:10px">Free · No commitment</div>
+                        <h2 class="font-display" style="font-weight:700; font-size:28px; line-height:1.15; margin:0; letter-spacing:-0.02em">Tell us what your business needs.</h2>
+                        <p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:#4A5466">Share your requirements and we'll help you find the right staffing solution.</p>
                     </div>
-                @else
-                    <form method="POST" action="{{ route('lead.store') }}" novalidate data-lead-form style="display:flex; flex-direction:column; gap:16px">
-                        @csrf
-                        {{-- filled in by js/site.js --}}
-                        <input type="hidden" name="page_url"><input type="hidden" name="referrer">
-                        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
-                        {{-- spam trap: hidden from people, bots fill it in --}}
-                        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-                        <div>
-                            <div style="font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#C4520A; margin-bottom:10px">Free · No commitment</div>
-                            <h2 class="font-display" style="font-weight:700; font-size:28px; line-height:1.15; margin:0; letter-spacing:-0.02em">Tell us what your business needs.</h2>
-                            <p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:#4A5466">Share your requirements and we'll help you find the right staffing solution.</p>
-                        </div>
-
-                        <div class="lead-row">
-                            <label @class(['lead-field', 'has-error' => $errors->has('name')])>Your name
-                                <input type="text" name="name" value="{{ old('name') }}" autocomplete="name" required>
-                                @error('name')<span class="field-error">{{ $message }}</span>@enderror
-                            </label>
-                            <label @class(['lead-field', 'has-error' => $errors->has('phone')])><span>Phone <span class="opt">(optional)</span></span>
-                                <input type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel" placeholder="07…">
-                                @error('phone')<span class="field-error">{{ $message }}</span>@enderror
-                            </label>
-                        </div>
-
-                        <label @class(['lead-field', 'has-error' => $errors->has('role')])>Role
-                            <select name="role" id="lead-role" required>
-                                <option value="">Choose a role…</option>
-                                @foreach ($departments as $dept)
-                                    <optgroup label="{{ $dept['label'] }}">
-                                        @foreach ($dept['roles'] as $role)
-                                            <option value="{{ $role }}" @selected(old('role') === $role)>{{ $role }}</option>
-                                        @endforeach
-                                    </optgroup>
-                                @endforeach
-                                <option value="Not sure yet, I'd like advice" @selected(old('role') === "Not sure yet, I'd like advice")>Not sure yet, I'd like some advice</option>
-                            </select>
-                            @error('role')<span class="field-error">{{ $message }}</span>@enderror
+                    <div class="lead-row">
+                        <label @class(['lead-field', 'has-error' => $errors->has('name')])>Your name
+                            <input type="text" name="name" value="{{ old('name') }}" autocomplete="name" required>
+                            @error('name')<span class="field-error">{{ $message }}</span>@enderror
                         </label>
-
-                        <div style="display:flex; flex-direction:column; gap:7px">
-                            <span style="font-size:14px; font-weight:600">Team size</span>
-                            <div style="display:flex; gap:8px">
-                                @foreach (['1' => '1', '2-5' => '2–5', '6+' => '6+'] as $val => $label)
-                                    <label class="size-opt">
-                                        <input type="radio" name="team_size" value="{{ $val }}" @checked(old('team_size', '1') === $val)>
-                                        <span>{{ $label }}</span>
-                                    </label>
-                                @endforeach
-                            </div>
-                        </div>
-
-                        <label @class(['lead-field', 'has-error' => $errors->has('email')])>Work email
-                            <input type="email" name="email" value="{{ old('email') }}" placeholder="you@company.co.uk" autocomplete="email" required>
-                            @error('email')<span class="field-error">{{ $message }}</span>@enderror
+                        <label @class(['lead-field', 'has-error' => $errors->has('phone')])>Phone
+                            <input type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel" placeholder="07…" required>
+                            @error('phone')<span class="field-error">{{ $message }}</span>@enderror
                         </label>
+                    </div>
 
-                        @if ($errors->has('team_size'))
-                            <p role="alert" class="field-error">{{ $errors->first('team_size') }}</p>
-                        @endif
+                    <label @class(['lead-field', 'has-error' => $errors->has('role')])>Role
+                        <select name="role" id="lead-role" required>
+                            <option value="">Choose a role…</option>
+                            @foreach (config('sourcewise.lead_roles') as $role)
+                                <option value="{{ $role }}" @selected(old('role') === $role)>{{ $role }}</option>
+                            @endforeach
+                        </select>
+                        @error('role')<span class="field-error">{{ $message }}</span>@enderror
+                    </label>
 
-                        <button class="btn" type="submit" style="font:inherit; font-weight:600; font-size:16px; background:#0B1320; color:#F6F3EC; border:0; border-radius:999px; min-height:56px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px">Talk to an Advisor <span aria-hidden="true" style="color:#F2711C">→</span></button>
-                        <p style="margin:0; font-size:13px; color:#4A5466; text-align:center; line-height:1.5">Your details are never shared.</p>
-                    </form>
-                @endif
+                    <div style="display:flex; flex-direction:column; gap:7px">
+                        <span style="font-size:14px; font-weight:600">Team size</span>
+                        <div style="display:flex; gap:8px">
+                            @foreach (['1' => '1', '2-5' => '2–5', '6+' => '6+'] as $val => $label)
+                                <label class="size-opt">
+                                    <input type="radio" name="team_size" value="{{ $val }}" @checked(old('team_size', '1') === $val)>
+                                    <span>{{ $label }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <label @class(['lead-field', 'has-error' => $errors->has('email')])>Work email
+                        <input type="email" name="email" value="{{ old('email') }}" placeholder="you@company.co.uk" autocomplete="email" required>
+                        @error('email')<span class="field-error">{{ $message }}</span>@enderror
+                    </label>
+
+                    @if ($errors->has('team_size'))
+                        <p role="alert" class="field-error">{{ $errors->first('team_size') }}</p>
+                    @endif
+
+                    <button class="btn" type="submit" style="font:inherit; font-weight:600; font-size:16px; background:#0B1320; color:#F6F3EC; border:0; border-radius:999px; min-height:56px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px">Talk to an Advisor <span aria-hidden="true" style="color:#F2711C">→</span></button>
+                    <p style="margin:0; font-size:13px; color:#4A5466; text-align:center; line-height:1.5">Your details are never shared.</p>
+                </form>
             </div>
         </div>
     </div>
@@ -402,9 +380,10 @@
         </div>
 
         <div class="rv" id="role-pills" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; max-width:1080px; margin:0 auto">
+            @php $leadRoleFor = config('sourcewise.lead_role_for'); @endphp
             @foreach ($departments as $key => $d)
                 @foreach ($d['roles'] as $role)
-                    <a class="pill" href="#get-started" data-dept="{{ $key }}" data-role="{{ $role }}" style="display:inline-flex; align-items:center; gap:10px; padding:15px 24px; border-radius:999px; border:1px solid #D9D4CA; background:#FFFFFF; color:#0B1320; text-decoration:none; font-size:16px; font-weight:500; min-height:52px">{{ $role }}<span class="pa" aria-hidden="true" style="color:#A7B0BF; font-size:15px">↗</span></a>
+                    <a class="pill" href="#get-started" data-dept="{{ $key }}" data-role="{{ $leadRoleFor[$role] ?? $leadRoleFor[$key] ?? 'Other' }}" style="display:inline-flex; align-items:center; gap:10px; padding:15px 24px; border-radius:999px; border:1px solid #D9D4CA; background:#FFFFFF; color:#0B1320; text-decoration:none; font-size:16px; font-weight:500; min-height:52px">{{ $role }}<span class="pa" aria-hidden="true" style="color:#A7B0BF; font-size:15px">↗</span></a>
                 @endforeach
             @endforeach
         </div>
@@ -566,7 +545,7 @@
 <section class="pad-m" style="background:#FFFFFF; border-top:1px solid #E7E3DA; padding:120px 0">
     <div style="max-width:1240px; margin:0 auto; padding:0 28px; display:flex; flex-wrap:wrap; gap:72px; align-items:center">
         <div class="rv" style="flex:0 1 400px; min-width:0; position:relative">
-            <div style="aspect-ratio:4 / 5; border-radius:26px; background:url(<?= asset('images/manish.png') ?>); display:flex; align-items:center; justify-content:center; color:#4A5466; font-size:14px; text-align:center; padding:24px; box-sizing:border-box;background-size:100% 100%;box-shadow:0px 0px 3px grey;"></div>
+            <div style="aspect-ratio:4 / 5; border-radius:26px; background:url('{{ asset('images/Manish%20Gupta.png') }}') 60% center / cover no-repeat; display:flex; align-items:center; justify-content:center; color:#4A5466; font-size:14px; text-align:center; padding:24px; box-sizing:border-box;box-shadow:0px 0px 3px grey;"></div>
         </div>
         <div class="rv" style="flex:1 1 480px; min-width:0">
             <div style="{{ $eyebrow }}"><span style="width:36px; height:1px; background:#C4520A"></span>Who's behind Sourcewise</div>

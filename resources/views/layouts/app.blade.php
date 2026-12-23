@@ -19,7 +19,7 @@
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
     <link rel="canonical" href="{{ $canonical }}">
-    @unless (setting_on('search_indexing'))<meta name="robots" content="noindex, nofollow">@endunless
+    @if (! setting_on('search_indexing') || $__env->hasSection('noindex'))<meta name="robots" content="noindex, nofollow">@endif
     @if (setting('google_verification'))<meta name="google-site-verification" content="{{ setting('google_verification') }}">@endif
 
     {{-- Sharing previews (LinkedIn, WhatsApp, X…) --}}

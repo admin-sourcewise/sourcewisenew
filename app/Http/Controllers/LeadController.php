@@ -19,27 +19,28 @@ class LeadController extends Controller
         $previous = url()->previous();
         $sameSite = parse_url($previous, PHP_URL_HOST) === $request->getHost();
         $back = $sameSite && $previous !== url()->current() ? $previous : route('home');
-        $back = strtok($back, '#') . '#get-started';
+        $back = strtok($back, '#').'#get-started';
 
         // Honeypot: real people never see or fill the "website" field. Bots do; pretend it worked.
         if (filled($request->input('website'))) {
-            return redirect($back)->with('lead_name', 'there')->with('lead_email', (string) $request->input('email'));
+            return redirect()->route('lead.thanks')->with('lead_email', (string) $request->input('email'));
         }
 
         $validator = Validator::make($request->all(), [
-            'name'      => ['required', 'string', 'max:120'],
-            'email'     => ['required', 'email', 'max:150'],
-            'phone'     => ['nullable', 'string', 'max:40', 'regex:/^[0-9 +()\-.]{6,}$/'],
-            'company'   => ['nullable', 'string', 'max:150'],
-            'role'      => ['required', 'string', 'max:120'],
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:150'],
+            'phone' => ['required', 'string', 'max:40', 'regex:/^[0-9 +()\-.]{6,}$/'],
+            'company' => ['nullable', 'string', 'max:150'],
+            'role' => ['required', 'string', 'max:120'],
             'team_size' => ['required', 'in:1,2-5,6+'],
-            'message'   => ['nullable', 'string', 'max:2000'],
+            'message' => ['nullable', 'string', 'max:2000'],
         ], [
-            'name.required'  => 'Please tell us your name.',
-            'role.required'  => 'Please choose the role you need.',
+            'name.required' => 'Please tell us your name.',
+            'role.required' => 'Please choose the role you need.',
             'email.required' => 'Please enter your work email.',
-            'email.email'    => 'That email address doesn’t look quite right.',
-            'phone.regex'    => 'Please check the phone number.',
+            'email.email' => 'That email address doesn’t look quite right.',
+            'phone.required' => 'Please enter your phone number.',
+            'phone.regex' => 'Please check the phone number.',
         ]);
 
         // On a mistake, go straight back to the form (not the top of the page) so the messages are in view.
@@ -49,21 +50,29 @@ class LeadController extends Controller
         $data = $validator->validated();
 
         $lead = Lead::create($data + [
-            'page_url'     => Str::limit((string) $request->input('page_url', url()->previous()), 490, ''),
-            'referrer'     => Str::limit((string) $request->input('referrer'), 490, '') ?: null,
-            'utm_source'   => Str::limit((string) $request->input('utm_source'), 100, '') ?: null,
-            'utm_medium'   => Str::limit((string) $request->input('utm_medium'), 100, '') ?: null,
+            'page_url' => Str::limit((string) $request->input('page_url', url()->previous()), 490, ''),
+            'referrer' => Str::limit((string) $request->input('referrer'), 490, '') ?: null,
+            'utm_source' => Str::limit((string) $request->input('utm_source'), 100, '') ?: null,
+            'utm_medium' => Str::limit((string) $request->input('utm_medium'), 100, '') ?: null,
             'utm_campaign' => Str::limit((string) $request->input('utm_campaign'), 150, '') ?: null,
-            'ip'           => $request->ip(),
-            'user_agent'   => Str::limit((string) $request->userAgent(), 490, ''),
+            'ip' => $request->ip(),
+            'user_agent' => Str::limit((string) $request->userAgent(), 490, ''),
         ]);
 
         $this->sendEmails($lead);
 
-        return redirect($back)
-            ->with('lead_name', $lead->first_name)
-            ->with('lead_role', $lead->role)
+        return redirect()->route('lead.thanks')
             ->with('lead_email', $lead->email);
+    }
+
+    /** Shown once after an enquiry. Opened any other way there is nothing to confirm, so go to the form. */
+    public function thanks()
+    {
+        if (! session()->has('lead_email')) {
+            return redirect()->to(route('home').'#get-started');
+        }
+
+        return view('thank-you');
     }
 
     /** Email the team and thank the enquirer. A mail problem must never lose the enquiry, so failures are only logged. */
